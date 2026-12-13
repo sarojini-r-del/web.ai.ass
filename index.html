@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f2">
+    <title>Factline | Document QA</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Factline home">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>FACTLINE</span>
+      </a>
+      <div class="topbar-meta"><span class="live-dot"></span> LOCAL KNOWLEDGE ENGINE</div>
+      <a class="docs-link" href="README.md" target="_blank" rel="noreferrer">Project notes <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="app-shell">
+      <aside class="source-rail" aria-label="Document and knowledge base">
+        <div class="rail-heading">
+          <span class="eyebrow">WORKSPACE</span>
+          <span class="workspace-id">01</span>
+        </div>
+
+        <section class="source-section">
+          <div class="section-title-row">
+            <h2>Source document</h2>
+            <span class="status-pill"><span class="live-dot"></span> LOCAL</span>
+          </div>
+          <div class="source-file">
+            <div class="file-icon" aria-hidden="true">DOC</div>
+            <div class="file-copy">
+              <strong id="source-name">No document loaded</strong>
+              <span id="source-meta">Awaiting university document</span>
+            </div>
+            <button class="icon-button" id="replace-file" type="button" title="Replace document" aria-label="Replace document">+</button>
+          </div>
+          <input id="file-input" type="file" hidden>
+          <button class="upload-button" id="upload-button" type="button"><span aria-hidden="true">↑</span> Import document</button>
+          <p class="microcopy">PDF, DOCX, CSV, JSON, TXT or Markdown · up to 20 MB</p>
+        </section>
+
+        <section class="source-section kb-section">
+          <div class="section-title-row">
+            <h2>Knowledge base</h2>
+            <span class="count-label" id="fact-count">0 facts</span>
+          </div>
+          <div class="kb-stats">
+            <div><strong id="entity-count">0</strong><span>entities</span></div>
+            <div><strong id="relation-count">0</strong><span>relations</span></div>
+          </div>
+          <div class="rail-rule"></div>
+          <span class="eyebrow rule-label">ACTIVE RULES</span>
+          <div class="rule-item"><span class="rule-symbol">↔</span><span><strong>Symmetry</strong><small>co_requisite · collaborates</small></span></div>
+          <div class="rule-item"><span class="rule-symbol">∴</span><span><strong>Transitivity</strong><small>part_of · is_a · prerequisite</small></span></div>
+        </section>
+
+        <div class="rail-footer"><span class="lock-icon" aria-hidden="true">▣</span> Processing stays in this browser</div>
+      </aside>
+
+      <section class="main-workspace">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow accent-eyebrow">UNIVERSITY DOCUMENT QA <span> / </span> SYMBOLIC REASONING</div>
+            <h1>Ask what your document knows.</h1>
+            <p class="page-subtitle">A fact-based answer, with its reasoning in view.</p>
+          </div>
+          <div class="engine-tag"><span class="engine-glyph">ƒ</span><span>RULE ENGINE<br><b>NO MODEL CALLS</b></span></div>
+        </div>
+
+        <div class="content-grid">
+          <div class="primary-column">
+            <section class="panel question-panel" aria-labelledby="question-heading">
+              <div class="panel-heading">
+                <div><span class="panel-index">01</span><h2 id="question-heading">Question console</h2></div>
+                <span class="mode-label">STRUCTURED QUERY</span>
+              </div>
+              <div class="query-form">
+                <label class="field entity-field">
+                  <span>ENTITY</span>
+                  <input id="entity-input" list="entity-options" autocomplete="off" placeholder="e.g. course, faculty, department">
+                  <datalist id="entity-options"></datalist>
+                </label>
+                <label class="field relation-field">
+                  <span>RELATION</span>
+                  <select id="relation-select"><option value="">Any relation</option></select>
+                </label>
+                <label class="field direction-field">
+                  <span>LOOKING FOR</span>
+                  <select id="direction-select">
+                    <option value="outgoing">Related to</option>
+                    <option value="incoming">Related from</option>
+                  </select>
+                </label>
+                <button class="ask-button" id="ask-button" type="button">Find answers <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="query-preview"><span class="preview-mark">Q</span><span id="query-preview-text">[entity] · any relation · related to</span><span class="exact-tag">EXACT MATCH</span></div>
+            </section>
+
+            <section class="answer-section" aria-live="polite" aria-labelledby="answer-heading">
+              <div class="answer-heading-row">
+                <div><span class="eyebrow">RESULT</span><h2 id="answer-heading">Answers from the knowledge base</h2></div>
+                <span class="result-count" id="result-count">—</span>
+              </div>
+              <div class="answer-list" id="answer-list">
+                <div class="empty-state">Upload a university document to build a knowledge base.</div>
+              </div>
+            </section>
+
+            <section class="facts-section" aria-labelledby="facts-heading">
+              <div class="facts-heading-row">
+                <div><span class="eyebrow">EXTRACTED KNOWLEDGE</span><h2 id="facts-heading">Source facts</h2></div>
+                <span class="facts-note">Showing source assertions only</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>SUBJECT</th><th>RELATION</th><th>OBJECT</th><th>SOURCE</th></tr></thead>
+                  <tbody id="facts-body"></tbody>
+                </table>
+              </div>
+              <div class="table-footer" id="table-footer"></div>
+            </section>
+          </div>
+
+        </div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

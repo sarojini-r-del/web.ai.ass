@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "name": "sample_university_knowledge_base.pdf",
+  "facts": [
+    {
+      "subject": "North Valley University",
+      "relation": "located_in",
+      "object": "Mysuru, Karnataka"
+    },
+    {
+      "subject": "North Valley University",
+      "relation": "has_department",
+      "object": "Department of Computer Science"
+    },
+    {
+      "subject": "North Valley University",
+      "relation": "has_department",
+      "object": "Department of Mathematics"
+    },
+    {
+      "subject": "Department of Computer Science",
+      "relation": "offers_program",
+      "object": "BSc Computer Science"
+    },
+    {
+      "subject": "Department of Computer Science",
+      "relation": "offers_program",
+      "object": "BTech Artificial Intelligence"
+    },
+    {
+      "subject": "Department of Mathematics",
+      "relation": "offers_program",
+      "object": "BSc Mathematics"
+    },
+    {
+      "subject": "BTech Artificial Intelligence",
+      "relation": "duration",
+      "object": "4 years"
+    },
+    {
+      "subject": "BSc Computer Science",
+      "relation": "duration",
+      "object": "3 years"
+    },
+    {
+      "subject": "BSc Mathematics",
+      "relation": "duration",
+      "object": "3 years"
+    },
+    {
+      "subject": "BTech Artificial Intelligence",
+      "relation": "has_course",
+      "object": "Introduction to Programming"
+    },
+    {
+      "subject": "BTech Artificial Intelligence",
+      "relation": "has_course",
+      "object": "Discrete Mathematics"
+    },
+    {
+      "subject": "BTech Artificial Intelligence",
+      "relation": "has_course",
+      "object": "Machine Learning"
+    },
+    {
+      "subject": "Machine Learning",
+      "relation": "offered_in_year",
+      "object": "Year 3"
+    },
+    {
+      "subject": "Introduction to Programming",
+      "relation": "prerequisite",
+      "object": "None"
+    },
+    {
+      "subject": "Discrete Mathematics",
+      "relation": "prerequisite",
+      "object": "Basic Mathematics"
+    },
+    {
+      "subject": "Machine Learning",
+      "relation": "prerequisite",
+      "object": "Programming Fundamentals"
+    },
+    {
+      "subject": "Department of Computer Science",
+      "relation": "office_location",
+      "object": "Block A, Room 204"
+    },
+    {
+      "subject": "Department of Mathematics",
+      "relation": "office_location",
+      "object": "Block B, Room 110"
+    },
+    {
+      "subject": "Central Library",
+      "relation": "opening_hours",
+      "object": "Monday to Friday, 9:00 AM to 6:00 PM"
+    },
+    {
+      "subject": "Student Help Desk",
+      "relation": "location",
+      "object": "Main Administration Building, Ground Floor"
+    },
+    {
+      "subject": "Student Help Desk",
+      "relation": "provides_service",
+      "object": "Student ID card assistance"
+    },
+    {
+      "subject": "Student Help Desk",
+      "relation": "provides_service",
+      "object": "Enrollment record assistance"
+    },
+    {
+      "subject": "Central Library",
+      "relation": "provides_service",
+      "object": "Book lending"
+    },
+    {
+      "subject": "Central Library",
+      "relation": "provides_service",
+      "object": "Study space"
+    },
+    {
+      "subject": "BTech Artificial Intelligence",
+      "relation": "belongs_to_department",
+      "object": "Department of Computer Science"
+    }
+  ]
+}
